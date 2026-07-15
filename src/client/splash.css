@@ -1,0 +1,306 @@
+:root {
+  --color-bg: #03030d;
+  --color-card-bg: rgba(6, 6, 18, 0.85);
+  --color-border: #00f2fe;
+  --color-cyan: #00f2fe;
+  --color-purple: #c700ff;
+  --color-green: #00ff66;
+  --color-text-main: #ffffff;
+  --color-text-muted: #8b8ba8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body.app {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--color-bg);
+  overflow: hidden;
+  gap: 20px;
+}
+
+/* CRT Screen Scanline effect overlay */
+body.app::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 4px, 6px 100%;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* Starfield space dust */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px) 0 0,
+              radial-gradient(circle, rgba(255, 255, 255, 0.05) 1.5px, transparent 1.5px) 200px 300px,
+              radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px) 400px 100px;
+  background-size: 500px 500px;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+/* Ambient Radial Glows (Background Decoration) */
+.glow-cyan {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatGlow 12s ease-in-out infinite alternate;
+}
+
+.glow-purple {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(199, 0, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+  animation: floatGlow 15s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 20px) scale(1.1); }
+}
+
+/* Premium Cockpit Dashboard Terminal Card */
+.glass-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  max-width: 460px;
+  background: var(--color-card-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 4px; /* Pixel/Cyberpunk square edges */
+  padding: 40px 30px;
+  box-shadow: 0 0 30px rgba(0, 242, 254, 0.2), inset 0 0 20px rgba(0, 242, 254, 0.1);
+  z-index: 10;
+  text-align: center;
+  position: relative;
+  animation: crtFlicker 0.25s infinite alternate;
+}
+
+/* Blinking terminal flicker */
+@keyframes crtFlicker {
+  0% { opacity: 0.99; }
+  50% { opacity: 1; }
+  100% { opacity: 0.985; }
+}
+
+/* Corner bracket decals for tactical HUD feel */
+.glass-card::before, .glass-card::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--color-cyan);
+  pointer-events: none;
+}
+/* Top-Left / Bottom-Right brackets */
+.glass-card::before {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+}
+.glass-card::after {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Title & Typography (Pixel/3D Extruded arcade style) */
+.logo-container {
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.logo-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.65rem;
+  letter-spacing: 2px;
+  color: var(--color-cyan);
+  text-shadow: 3px 3px 0px var(--color-purple), 0 0 15px rgba(0, 242, 254, 0.4);
+  line-height: 1.35;
+}
+
+.logo-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.95em;
+  letter-spacing: 5px;
+  color: var(--color-green);
+  text-shadow: 0 0 6px rgba(0, 255, 102, 0.6);
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* Player Dashboard Terminal style */
+.player-dashboard {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  border-radius: 2px;
+  padding: 20px;
+  margin-bottom: 35px;
+  box-shadow: inset 0 0 10px rgba(0, 242, 254, 0.1);
+}
+
+.user-greeting {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1em;
+  margin-bottom: 16px;
+  color: var(--color-text-main);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 16px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  background: rgba(6, 6, 18, 0.9);
+  border-radius: 2px;
+  padding: 12px;
+  border: 1px solid rgba(0, 242, 254, 0.25);
+  box-shadow: inset 0 0 5px rgba(0, 242, 254, 0.08);
+}
+
+.stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.stat-value {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1em;
+  color: var(--color-green);
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
+}
+
+/* Action Button: Flashing Yellow/Green Terminal Trigger */
+.actions-container {
+  width: 100%;
+}
+
+.launch-button {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  background: var(--color-green);
+  border: 2px solid #ffffff;
+  border-radius: 2px; /* Cyberpunk square corner */
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+  outline: none;
+}
+
+.launch-button:hover {
+  background: #00ff88;
+  box-shadow: 0 0 30px rgba(0, 255, 102, 0.8);
+  transform: translateY(-1px);
+}
+
+.launch-button:active {
+  transform: translateY(1px);
+  background: #00dd55;
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.5);
+}
+
+.btn-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: #000000;
+  letter-spacing: 1px;
+  z-index: 5;
+  position: relative;
+}
+
+.btn-glow {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: 0.6s;
+  pointer-events: none;
+}
+
+.launch-button:hover .btn-glow {
+  left: 120%;
+}
+
+/* Footer (Monospace Terminal Link bar) */
+.footer {
+  position: absolute;
+  bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9em;
+  z-index: 10;
+}
+
+.footer-link {
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-cyan);
+  text-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+}
+
+.divider {
+  color: rgba(255, 255, 255, 0.08);
+}

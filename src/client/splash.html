@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="stylesheet" type="text/css" href="splash.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, height=device-height, user-scalable=0"
+    />
+    <title>Gravity Golf - Reddit Hackathon</title>
+  </head>
+  <body class="app">
+    <!-- Starfield Background -->
+    <div class="stars"></div>
+    <div class="glow-cyan"></div>
+    <div class="glow-purple"></div>
+
+    <div class="glass-card">
+      <div class="logo-container">
+        <h1 class="logo-title">GRAVITY GOLF</h1>
+        <p class="logo-subtitle">ORBITAL SLINGSHOT ADVENTURE</p>
+      </div>
+
+      <!-- Player Statistics Dashboard (Loaded Dynamically) -->
+      <div class="player-dashboard">
+        <h3 class="user-greeting" id="user-greeting">Connecting to Space Center...</h3>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-label">⭐ Stars</span>
+            <span class="stat-value" id="stars-val">-</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">🏆 Cleared</span>
+            <span class="stat-value" id="cleared-val">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Action Buttons -->
+      <div class="actions-container">
+        <button class="launch-button" id="start-button">
+          <span class="btn-text">LAUNCH MISSION</span>
+          <span class="btn-glow"></span>
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="splash.ts" defer></script>
+  </body>
+</html>
